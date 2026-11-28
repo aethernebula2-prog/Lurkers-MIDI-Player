@@ -20,6 +20,7 @@ You might be banned by using automation script, so ask moderators or developers 
 - Import `.mid` and `.midi` files.
 - Automatically click the corresponding keys according to MIDI event timing.
 - Adjustable playback speed: `0.5x`, `0.75x`, `1.0x`, `1.25x`, `1.5x`, and `2.0x`.
+- Play selected tracks.
 - Movable and resizable calibration overlay for aligning the keys.
 - Supports both white-key and black-key coordinate calculations.
 - Default piano range (Same as ingame): **C4–C6**.
@@ -175,8 +176,9 @@ Pressing `F6` or `F7` during calibration only records the current mouse coordina
 2. Confirm that the piano area and the `−` / `+` buttons have been calibrated.
 3. Click **Import MIDI** and select a MIDI file.
 4. Choose a playback speed.
-5. Click **PLAY** to start playback.
-6. To stop playback, click **STOP** or press `F8` / `Esc`.
+5. Select the tracks to play (Play all is default).
+6. Click **PLAY** to start playback.
+7. To stop playback, click **STOP** or press `F8` / `Esc`.
 
 ## How It Works & Limitations
 
@@ -200,6 +202,8 @@ The configuration includes:
 If you change your monitor, resolution, display scaling, or game window position, you may need to recalibrate the piano.
 
 ## Copyright & License
+
+Lurkers MIDI Player v1.1
 
 Copyright © 2026 AethericNebula.
 
