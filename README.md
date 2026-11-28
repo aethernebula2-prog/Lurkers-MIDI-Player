@@ -40,7 +40,7 @@ You might be banned by using automation script, so ask moderators or developers 
 ## Requirements
 
 - Linux X11 or Windows desktop environment
-- Python 3.1+
+- Python 3.10+
 - Tkinter
 - mido
 - pynput
