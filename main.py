@@ -1,4 +1,3 @@
-
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import threading
@@ -10,11 +9,6 @@ from pathlib import Path
 import mido
 from pynput.mouse import Controller, Button
 from pynput.keyboard import GlobalHotKeys
-
-
-# =========================
-# Configuration
-# =========================
 
 CONFIG_FILE = Path(__file__).with_name("config.json")
 
@@ -43,11 +37,9 @@ DEFAULT_CONFIG = {
 
 mouse = Controller()
 
-
 def note_name(note):
     octave = note // 12 - 1
     return f"{NOTE_NAMES[note % 12]}{octave}"
-
 
 def load_config():
     if CONFIG_FILE.exists():
@@ -60,15 +52,9 @@ def load_config():
 
     return DEFAULT_CONFIG.copy()
 
-
 def save_config(config):
     with open(CONFIG_FILE, "w") as f:
         json.dump(config, f, indent=4)
-
-
-# =========================
-# Main application
-# =========================
 
 class PianoPlayer:
 
@@ -98,13 +84,12 @@ class PianoPlayer:
 
         self.stop_event = threading.Event()
         self.playing = False
-        self.current_low_note = 60  # 游戏初始音域 C4-C6
+        self.current_low_note = 60  # Default C4-C6
         self.pending_capture = None
 
         self.build_ui()
         self.build_overlay()
 
-        # Global emergency-stop shortcuts (work even when this window is in the background)
         self.hotkey_listener = GlobalHotKeys({
             '<f8>': self.emergency_stop,
             '<esc>': self.emergency_stop,
@@ -112,10 +97,6 @@ class PianoPlayer:
             '<f7>': self.capture_plus_position,
         })
         self.hotkey_listener.start()
-
-    # =====================
-    # Main UI
-    # =====================
 
     def build_ui(self):
 
@@ -369,10 +350,6 @@ class PianoPlayer:
         sign = "+" if value > 0 else ""
         self.transpose_label.config(text=f"{sign}{value} semitones")
 
-    # =====================
-    # Calibration overlay
-    # =====================
-
     def build_overlay(self):
 
         self.overlay = tk.Toplevel(self.root)
@@ -380,7 +357,7 @@ class PianoPlayer:
         self.overlay.attributes("-topmost", True)
         self.overlay.attributes("-alpha", 0.88)
 
-        self.overlay.configure(bg="#333333")
+        self.overlay.configure(bg="#444444")
 
         self.overlay.geometry(
             f"{self.cfg['width']}x{self.cfg['height']}"
@@ -389,7 +366,7 @@ class PianoPlayer:
 
         self.canvas = tk.Canvas(
             self.overlay,
-            bg="#333333",
+            bg="#444444",
             highlightthickness=0,
             bd=0
         )
@@ -459,10 +436,6 @@ class PianoPlayer:
             fill="#8b7cff", outline="white", width=1
         )
 
-    # =====================
-    # Move overlay
-    # =====================
-
     def drag_start(self, event):
         self.drag_x = event.x_root
         self.drag_y = event.y_root
@@ -483,10 +456,6 @@ class PianoPlayer:
         self.overlay.geometry(
             f"+{x}+{y}"
         )
-
-    # =====================
-    # Resize overlay
-    # =====================
 
     def resize_start(self, event):
         self.start_x = event.x_root
@@ -579,7 +548,7 @@ class PianoPlayer:
         y = self.cfg.get(f"{target}_y")
         if x is None or y is None:
             symbol = "−" if target == "minus" else "+"
-            raise RuntimeError(f"请先校准游戏的 {symbol} 按钮位置")
+            raise RuntimeError(f"Please calibrate the position of the {symbol} button first")
         if self.stop_event.is_set():
             return False
         mouse.position = (int(x), int(y))
@@ -588,7 +557,7 @@ class PianoPlayer:
             self.current_low_note -= 12
         else:
             self.current_low_note += 12
-        # 等待游戏完成音域切换，再点击琴键
+    
         if self.stop_event.wait(0.15):
             return False
         return True
@@ -601,11 +570,6 @@ class PianoPlayer:
             if not self.click_range_button("plus"):
                 return False
         return not self.stop_event.is_set()
-
-    # =====================
-    # Note coordinates
-    # =====================
-
     
     def note_position(self, note):
         white_offsets = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24]
@@ -666,10 +630,6 @@ class PianoPlayer:
             target=do_test,
             daemon=True
         ).start()
-
-    # =====================
-    # MIDI loading
-    # =====================
 
     @staticmethod
     def build_tempo_map(midi):
@@ -812,10 +772,6 @@ class PianoPlayer:
 
         except Exception as e:
             messagebox.showerror("MIDI Error", str(e))
-
-    # =====================
-    # Playback
-    # =====================
 
     def play(self):
 
@@ -974,11 +930,6 @@ class PianoPlayer:
         # Called by pynput's global keyboard listener thread.
         # Only signal the worker here; Tkinter UI updates happen in the main thread.
         self.stop_event.set()
-
-
-# =========================
-# Start
-# =========================
 
 if __name__ == "__main__":
 
