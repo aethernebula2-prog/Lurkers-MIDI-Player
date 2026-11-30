@@ -5,7 +5,7 @@ Currently designed for Linux X11 and Windows 10+ to play the instruments in Lurk
 
 ## !Important! (Must Read Before Use)
 
-During playback, the program takes control of the system mouse. Make sure the game window and calibration coordinates are correct before starting.
+During playback, the program completely takes control of the system mouse. Make sure the game window and calibration coordinates are correct before starting.
 
 If playback behaves unexpectedly, press `F8` or `Esc` to stop it immediately.
 
@@ -13,17 +13,19 @@ Do not test extremely long MIDI files or any Black MIDI.
 
 While the playback is going, please stop it first before going to another window.
 
-You might be banned by using automation script, so ask moderators or developers is recommended, and promise never use the player for any other purposes.
+You might get banned by using automation script, so you might want to check with lurkers.io moderators.
 
 ## Features
 
 - Import `.mid` and `.midi` files.
 - Automatically click the corresponding keys according to MIDI event timing.
-- Adjustable playback speed: `0.5x`, `0.75x`, `1.0x`, `1.25x`, `1.5x`, and `2.0x`.
+- Adjustable playback speed: from `0.5` to `1.5`.
+- Draggable progress bar to starts anywhere.
 - Play selected tracks.
 - Movable and resizable calibration overlay for aligning the keys.
 - Supports both white-key and black-key coordinate calculations.
 - Default piano range (Same as ingame): **C4–C6**.
+- Transpose: Change by one semitone per click.
 - Automatically click the `−` and `+` buttons above the in-game piano to change the octave range.
 - Saves piano position, size, and octave button coordinates in `config.json`.
 - Global emergency-stop shortcuts that work even when the player window is in the background.
@@ -175,10 +177,10 @@ Pressing `F6` or `F7` during calibration only records the current mouse coordina
 1. Make sure the in-game piano is currently set to **C4–C6**.
 2. Confirm that the piano area and the `−` / `+` buttons have been calibrated.
 3. Click **Import MIDI** and select a MIDI file.
-4. Choose a playback speed.
+4. Choose a playback speed (1x is default).
 5. Select the tracks to play (Play all is default).
-6. Click **PLAY** to start playback.
-7. To stop playback, click **STOP** or press `F8` / `Esc`.
+7. Click **PLAY** to start playback.
+8. To stop playback, click **STOP** or press `F8` / `Esc`.
 
 ## How It Works & Limitations
 
@@ -203,7 +205,7 @@ If you change your monitor, resolution, display scaling, or game window position
 
 ## Copyright & License
 
-Lurkers MIDI Player v1.1
+Lurkers MIDI Player v1.2
 
 Copyright © 2026 AethericNebula.
 
